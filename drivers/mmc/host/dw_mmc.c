@@ -2798,6 +2798,8 @@ static void dw_mci_tasklet_func(unsigned long priv)
 				break;
 			}
 
+			if (host->using_dma && data->host_cookie == COOKIE_MAPPED)
+				dw_mci_stop_dma(host);
 			set_bit(EVENT_DATA_COMPLETE, &host->completed_events);
 			err = dw_mci_data_complete(host, data);
 
