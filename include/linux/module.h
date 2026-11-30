@@ -392,6 +392,9 @@ struct module {
 #ifdef CONFIG_ARCH_USES_CFI_TRAPS
 	s32 *kcfi_traps;
 	s32 *kcfi_traps_end;
+#else
+	/* Preserve android13-5.15 GKI struct module layout (legacy cfi_check slot) */
+	void *cfi_check_pad;
 #endif
 
 	/* Kernel parameters. */
