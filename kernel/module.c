@@ -4945,3 +4945,23 @@ void module_layout(struct module *mod,
 }
 EXPORT_SYMBOL(module_layout);
 #endif
+
+#ifndef CONFIG_CFI_CLANG
+/*
+ * Legacy Clang CFI compatibility stubs for prebuilt android13-5.15 GKI LKMs
+ * compiled with -fsanitize=cfi when the kernel is built without CFI.
+ */
+void __cfi_slowpath_diag(u64 id, void *ptr, void *diag);
+void __cfi_slowpath_diag(u64 id, void *ptr, void *diag)
+{
+}
+EXPORT_SYMBOL(__cfi_slowpath_diag);
+
+void __ubsan_handle_cfi_check_fail_abort(void *data, void *ptr, void *vtable);
+void __ubsan_handle_cfi_check_fail_abort(void *data, void *ptr, void *vtable)
+{
+	pr_err("CFI check failure in module (data=%px, ptr=%pS, vtable=%px)\n",
+	       data, ptr, vtable);
+}
+EXPORT_SYMBOL(__ubsan_handle_cfi_check_fail_abort);
+#endif
